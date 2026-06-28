@@ -83,9 +83,9 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 
 /* ── CONTROLS LEFT ── */
 .section-lbl{
-  font-size:9px;font-weight:700;letter-spacing:0.16em;color:var(--muted);
+  font-size:11px;font-weight:700;letter-spacing:0.14em;color:#8ab0cc;
   text-transform:uppercase;margin:10px 0 7px;padding-bottom:4px;
-  border-bottom:1px solid var(--border);
+  border-bottom:1px solid rgba(0,212,255,0.2);
 }
 .section-lbl:first-child{margin-top:0;}
 .ctrl-row{margin-bottom:9px;}
@@ -125,7 +125,7 @@ input[type=range]::-webkit-slider-thumb{
   background:var(--bg2);border:1px solid var(--border);border-radius:4px;
   padding:7px 9px;
 }
-.sc-label{font-size:9px;color:var(--muted);letter-spacing:0.08em;margin-bottom:4px;}
+.sc-label{font-size:10px;color:#8ab0cc;letter-spacing:0.06em;margin-bottom:4px;font-weight:600;}
 .sc-dot-row{display:flex;align-items:center;gap:5px;}
 .sc-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;transition:all .15s;}
 .sc-dot.blue{background:#22aaff;box-shadow:0 0 6px #22aaff;}
@@ -136,20 +136,21 @@ input[type=range]::-webkit-slider-thumb{
 
 /* ── RESULTS RIGHT ── */
 .metric-card{
-  background:var(--bg2);border:1px solid var(--border);border-radius:4px;
-  padding:9px 11px;margin-bottom:7px;
+  background:var(--bg2);border:1px solid rgba(0,212,255,0.22);border-radius:6px;
+  padding:11px 13px;margin-bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,0.25);
 }
-.mc-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;}
-.mc-label{font-size:9px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;}
-.mc-val{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;color:var(--accent2);}
-.mc-val.warn{color:var(--warn);}
-.mc-val.safe{color:var(--safe);}
-.mc-sub{font-size:9px;color:var(--muted);font-family:'Share Tech Mono',monospace;}
-.mc-bar{height:3px;background:var(--border);border-radius:2px;margin-top:6px;overflow:hidden;}
+.mc-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+
+.mc-label{font-size:13px;color:#c8d8f0;letter-spacing:0.06em;text-transform:uppercase;font-weight:700;font-family:'Rajdhani',sans-serif;}
+.mc-val{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:var(--accent2);text-shadow:0 0 10px rgba(0,212,255,0.5);}
+.mc-val.warn{color:var(--warn);text-shadow:0 0 10px rgba(255,68,68,0.5);}
+.mc-val.safe{color:var(--safe);text-shadow:0 0 10px rgba(0,230,118,0.5);}
+.mc-sub{font-size:11px;color:#8ab0cc;font-family:'Share Tech Mono',monospace;}
+.mc-bar{height:5px;background:var(--border);border-radius:3px;margin-top:7px;overflow:hidden;}
 .mc-bar-fill{height:100%;border-radius:2px;transition:width .5s,background .5s;}
 
 /* formula table */
-.ftable{width:100%;border-collapse:collapse;font-size:10px;font-family:'Share Tech Mono',monospace;margin-bottom:10px;}
+.ftable{width:100%;border-collapse:collapse;font-size:11px;font-family:'Share Tech Mono',monospace;margin-bottom:10px;}
 .ftable td,.ftable th{padding:5px 7px;border:1px solid var(--border);vertical-align:top;line-height:1.5;}
 .ftable th{background:var(--bg2);color:var(--muted);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;}
 .ftable td:first-child{color:var(--accent);font-weight:700;white-space:nowrap;}
@@ -187,10 +188,10 @@ input[type=range]::-webkit-slider-thumb{
   height:36px;background:var(--bg2);border-top:1px solid var(--border);
   display:flex;align-items:center;padding:0 16px;gap:24px;flex-shrink:0;
 }
-.spd-item{display:flex;align-items:center;gap:7px;font-size:11px;}
-.spd-dot{width:9px;height:9px;border-radius:50%;}
-.spd-lbl{color:var(--muted);}
-.spd-val{font-family:'Share Tech Mono',monospace;font-weight:700;color:var(--text);}
+.spd-item{display:flex;align-items:center;gap:7px;font-size:13px;}
+.spd-dot{width:10px;height:10px;border-radius:50%;}
+.spd-lbl{color:#8ab0cc;font-weight:600;font-family:'Rajdhani',sans-serif;letter-spacing:0.05em;}
+.spd-val{font-family:'Share Tech Mono',monospace;font-weight:700;color:#e8f4ff;font-size:13px;}
 
 /* collision overlay */
 #collision-overlay{
@@ -261,28 +262,28 @@ input[type=range]::-webkit-slider-thumb{
 
       <div class="section-lbl">Road Geometry</div>
       <div class="ctrl-row">
-        <div class="ctrl-top"><span>Road Radius</span><b id="lrad">12</b> m</div>
-        <input type="range" id="rad" min="5" max="28" value="12"
+        <div class="ctrl-top"><span>Road Radius</span><b id="lrad">18</b> m</div>
+        <input type="range" id="rad" min="5" max="28" value="18"
           oninput="ROAD_R=+this.value;document.getElementById('lrad').textContent=this.value;buildRoad();runPhysics()"/>
         <div class="range-bounds"><span>5m</span><span>28m</span></div>
       </div>
       <div class="ctrl-row">
-        <div class="ctrl-top"><span>Road Width</span><b id="lwid">7</b> m</div>
-        <input type="range" id="wid" min="4" max="16" value="7"
+        <div class="ctrl-top"><span>Road Width</span><b id="lwid">8</b> m</div>
+        <input type="range" id="wid" min="4" max="16" value="8"
           oninput="ROAD_W=+this.value;document.getElementById('lwid').textContent=this.value;buildRoad();runPhysics()"/>
         <div class="range-bounds"><span>4m</span><span>16m</span></div>
       </div>
 
       <div class="section-lbl">Vehicle Speeds</div>
       <div class="ctrl-row">
-        <div class="ctrl-top"><span>→ Blue Car</span><b id="lspd">60</b> km/h</div>
-        <input type="range" id="spd1" min="10" max="120" value="60"
+        <div class="ctrl-top"><span>→ Blue Car</span><b id="lspd">40</b> km/h</div>
+        <input type="range" id="spd1" min="10" max="120" value="40"
           oninput="baseSpeed1=+this.value;document.getElementById('lspd').textContent=this.value;runPhysics()"/>
         <div class="range-bounds"><span>10</span><span>120</span></div>
       </div>
       <div class="ctrl-row">
-        <div class="ctrl-top"><span>← Orange Car</span><b id="lspd2">55</b> km/h</div>
-        <input type="range" id="spd2" min="10" max="120" value="55"
+        <div class="ctrl-top"><span>← Orange Car</span><b id="lspd2">35</b> km/h</div>
+        <input type="range" id="spd2" min="10" max="120" value="35"
           oninput="baseSpeed2=+this.value;document.getElementById('lspd2').textContent=this.value;runPhysics()"/>
         <div class="range-bounds"><span>10</span><span>120</span></div>
       </div>
@@ -346,12 +347,12 @@ input[type=range]::-webkit-slider-thumb{
       <div class="spd-item">
         <div class="spd-dot" style="background:#1a4ecc"></div>
         <span class="spd-lbl">→ Blue</span>
-        <span class="spd-val" id="m1act">60 km/h</span>
+        <span class="spd-val" id="m1act">40 km/h</span>
       </div>
       <div class="spd-item">
         <div class="spd-dot" style="background:#cc6600"></div>
         <span class="spd-lbl">← Orange</span>
-        <span class="spd-val" id="m2act">55 km/h</span>
+        <span class="spd-val" id="m2act">35 km/h</span>
       </div>
       <div class="spd-item">
         <span class="spd-lbl">Status</span>
@@ -368,6 +369,10 @@ input[type=range]::-webkit-slider-thumb{
       <div class="spd-item">
         <span class="spd-lbl">Margin</span>
         <span class="spd-val" id="margin-strip">—</span>
+      </div>
+      <div class="spd-item">
+        <span class="spd-lbl">Corner</span>
+        <span class="spd-val" id="corner-strip">—</span>
       </div>
     </div>
   </div>
@@ -413,7 +418,7 @@ input[type=range]::-webkit-slider-thumb{
           <span class="mc-label">Available Sight Dist.</span>
           <span class="mc-val" id="r-dsight">—</span>
         </div>
-        <div class="mc-sub">base = max(40, min(300, 0.8R)) × weather factor</div>
+        <div class="mc-sub">d<sub>sight</sub> = 2R·cos⁻¹(1 − m/R) × f<sub>wx</sub></div>
         <div class="mc-bar"><div class="mc-bar-fill" id="bar-dsight" style="width:0%;background:#00d4ff"></div></div>
       </div>
 
@@ -422,7 +427,7 @@ input[type=range]::-webkit-slider-thumb{
           <span class="mc-label">Safety Margin</span>
           <span class="mc-val" id="r-margin">—</span>
         </div>
-        <div class="mc-sub">margin = d<sub>sight</sub> − d<sub>SSD</sub></div>
+        <div class="mc-sub">margin = d<sub>sight</sub> − d<sub>SSD</sub> · risk ← SR = d<sub>sight</sub>/d<sub>SSD</sub></div>
         <div class="mc-bar"><div class="mc-bar-fill" id="bar-margin" style="width:50%"></div></div>
       </div>
 
@@ -433,7 +438,7 @@ input[type=range]::-webkit-slider-thumb{
           <span class="mc-label">Sensor Distance</span>
           <span class="mc-val" id="r-dsensor">—</span>
         </div>
-        <div class="mc-sub">d<sub>sensor</sub> = 0.12 × total road length</div>
+        <div class="mc-sub">d<sub>sensor</sub> = entry sensor → apex (along path)</div>
       </div>
 
       <div class="metric-card">
@@ -460,6 +465,32 @@ input[type=range]::-webkit-slider-thumb{
         <div class="mc-sub">w<sub>margin</sub> = TTC − t<sub>stop</sub></div>
       </div>
 
+      <div class="section-lbl">Curve Speed Limit</div>
+
+      <div class="metric-card">
+        <div class="mc-top">
+          <span class="mc-label">Skid-Limit Speed</span>
+          <span class="mc-val" id="r-vcurve">—</span>
+        </div>
+        <div class="mc-sub">v<sub>curve</sub> = √(g·R·(e + μ))</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="mc-top">
+          <span class="mc-label">Sight-Limited Speed</span>
+          <span class="mc-val" id="r-vsight">—</span>
+        </div>
+        <div class="mc-sub">largest v with SSD(v) ≤ d<sub>sight</sub></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="mc-top">
+          <span class="mc-label">Max Safe Speed</span>
+          <span class="mc-val" id="r-vsafe">—</span>
+        </div>
+        <div class="mc-sub">v<sub>safe</sub> = min(v<sub>curve</sub>, v<sub>sight</sub>)</div>
+      </div>
+
       <div class="section-lbl">Formula Reference</div>
       <table class="ftable">
         <tr>
@@ -470,11 +501,14 @@ input[type=range]::-webkit-slider-thumb{
         <tr><td>3</td><td>d_react</td><td class="formula">v×t_r</td><td class="result" id="ft3">—</td></tr>
         <tr><td>4</td><td>d_brake</td><td class="formula">v²/2μg</td><td class="result" id="ft4">—</td></tr>
         <tr><td>5</td><td>SSD</td><td class="formula">d_r+d_b</td><td class="result" id="ft5">—</td></tr>
-        <tr><td>6</td><td>d_sight</td><td class="formula">0.8R×f_wx</td><td class="result" id="ft6">—</td></tr>
-        <tr><td>7</td><td>Margin</td><td class="formula">sight−SSD</td><td class="result" id="ft7">—</td></tr>
+        <tr><td>6</td><td>d_sight</td><td class="formula">2R·acos(1−m/R)·f</td><td class="result" id="ft6">—</td></tr>
+        <tr><td>7</td><td>Safety ratio</td><td class="formula">d_sight/SSD</td><td class="result" id="ft7">—</td></tr>
         <tr><td>8</td><td>TTC</td><td class="formula">d_s/v</td><td class="result" id="ft8">—</td></tr>
         <tr><td>9</td><td>t_stop</td><td class="formula">t_r+v/μg</td><td class="result" id="ft9">—</td></tr>
-        <tr><td>10</td><td>Risk</td><td class="formula">margin→lvl</td><td class="result" id="ft10">—</td></tr>
+        <tr><td>10</td><td>Risk</td><td class="formula">SR→band</td><td class="result" id="ft10">—</td></tr>
+        <tr><td>11</td><td>Skid speed</td><td class="formula">√(gR(e+μ))</td><td class="result" id="ft11">—</td></tr>
+        <tr><td>12</td><td>Sight speed</td><td class="formula">SSD⁻¹(d_s)</td><td class="result" id="ft12">—</td></tr>
+        <tr><td>13</td><td>Safe speed</td><td class="formula">min(v_c,v_s)</td><td class="result" id="ft13">—</td></tr>
       </table>
 
     </div><!-- /right panel body -->
@@ -489,11 +523,14 @@ input[type=range]::-webkit-slider-thumb{
 // ══════════════════════════════════════════════════════════════
 //  WEATHER SYSTEM
 // ══════════════════════════════════════════════════════════════
+// visFactor IS the visibility/sight factor — visLabel and sfLabel are both derived
+// from it so the panel can never contradict itself. μ and t_r are alert-driver values
+// (dry/wet asphalt friction; perception-reaction time rising with worsening conditions).
 const WEATHER_PARAMS = {
-  clear: { mu:0.70, tr:1.0, visFactor:1.00, label:'Clear Day',   visLabel:'100%', sfLabel:'×1.00', color:'var(--accent)' },
-  rain:  { mu:0.40, tr:1.2, visFactor:0.80, label:'Rainy',       visLabel:'60%',  sfLabel:'×0.80', color:'var(--rain)' },
-  fog:   { mu:0.50, tr:1.5, visFactor:0.60, label:'Foggy',       visLabel:'30%',  sfLabel:'×0.60', color:'var(--fog)' },
-  night: { mu:0.50, tr:1.3, visFactor:0.80, label:'Night',       visLabel:'50%',  sfLabel:'×0.80', color:'var(--night)' },
+  clear: { mu:0.70, tr:1.0, visFactor:1.00, label:'Clear Day', visLabel:'100%', sfLabel:'×1.00', color:'var(--accent)' },
+  rain:  { mu:0.40, tr:1.2, visFactor:0.75, label:'Rainy',     visLabel:'75%',  sfLabel:'×0.75', color:'var(--rain)' },
+  fog:   { mu:0.50, tr:1.5, visFactor:0.45, label:'Foggy',     visLabel:'45%',  sfLabel:'×0.45', color:'var(--fog)' },
+  night: { mu:0.65, tr:1.3, visFactor:0.65, label:'Night',     visLabel:'65%',  sfLabel:'×0.65', color:'var(--night)' },
 };
 let currentWeather = 'clear';
 
@@ -591,109 +628,152 @@ function startWxParticles(mode) {
 // ══════════════════════════════════════════════════════════════
 //  PHYSICS ENGINE  (all 13 formulas from the spec)
 // ══════════════════════════════════════════════════════════════
-let baseSpeed1=60, baseSpeed2=55;
+let baseSpeed1=40, baseSpeed2=35;
+
+// Lateral clearance (m) from the inner lane to the roadside sight obstruction
+// (barrier / embankment / vegetation on the inside of the blind curve). This is
+// the AASHTO "horizontal sightline offset" (HSO / middle-ordinate) used in Formula 6.
+const SIGHT_OFFSET = 8.5;   // calibrated: the open "Safe" curve just reaches the Low band
+
+// Road superelevation (banking) e — cross-slope fraction on the curve. 6% is a typical
+// design maximum; combined with tyre friction μ it sets the skid-limit cornering speed.
+const SUPERELEV = 0.06;
 
 function runPhysics() {
   const wx = WEATHER_PARAMS[currentWeather];
   const g = 9.81;
 
-  // Formula 1 — speed conversion
+  // Formula 1 — speed conversion (km/h → m/s). The analysis is run for the
+  // governing (faster) vehicle, i.e. the worst-case stopping demand.
   const v1 = baseSpeed1 / 3.6;
   const v2 = baseSpeed2 / 3.6;
+  const v  = Math.max(v1, v2);
 
-  // Formula 2 — friction & reaction (from weather)
+  // Formula 2 — weather sets friction μ and perception-reaction time t_r
   const mu = wx.mu;
   const tr = wx.tr;
 
-  // Formula 3 — reaction distance
-  const dreact1 = v1 * tr;
-  const dreact2 = v2 * tr;
+  // Formula 3 — reaction (perception-brake) distance: d = v·t_r
+  const dreact = v * tr;
 
-  // Formula 4 — braking distance
-  const dbrake1 = (v1*v1)/(2*mu*g);
-  const dbrake2 = (v2*v2)/(2*mu*g);
+  // Formula 4 — braking distance: d = v² / (2μg)
+  const dbrake = (v*v)/(2*mu*g);
 
-  // Formula 5 — total SSD
-  const ssd1 = dreact1 + dbrake1;
-  const ssd2 = dreact2 + dbrake2;
-  const ssd  = Math.max(ssd1, ssd2);
+  // Formula 5 — stopping sight distance REQUIRED (SSD) = reaction + braking
+  const ssd = dreact + dbrake;
 
-  // Formula 6 — available sight distance
-  const base = Math.max(40, Math.min(300, 0.8*ROAD_R));
-  const sf = wx.visFactor;
-  const dsight = base * sf;
+  // Formula 6 — sight distance AVAILABLE on the curve (AASHTO horizontal
+  // sightline offset):  S = 2R·cos⁻¹(1 − m/R), reduced by the weather sight factor.
+  // m is clamped to R so the obstruction never sits beyond the curve centre; the
+  // geometric result is clamped to a sane 10–300 m band.
+  const m = Math.min(SIGHT_OFFSET, ROAD_R);
+  const sGeom = 2 * ROAD_R * Math.acos(1 - m/ROAD_R);
+  const dsight = Math.max(10, Math.min(300, sGeom)) * wx.visFactor;
 
-  // Formula 7 — safety margin
+  // Formula 7 — safety margin (distance buffer): available − required
   const margin = dsight - ssd;
 
-  // Formula 8 — risk thresholds
-  let riskLevel = margin>=30 ? 'low' : margin>=0 ? 'medium' : 'high';
+  // Formula 8 — safety ratio & risk band: SR = available / required.
+  //   SR ≥ 1.5 comfortable (Low) · 1.0–1.5 marginal (Medium) · < 1.0 unsafe (High)
+  const sr = ssd > 0 ? dsight / ssd : 99;
+  let riskLevel = sr >= 1.5 ? 'low' : sr >= 1.0 ? 'medium' : 'high';
 
-  // Formula 9 — sensor distance (approx from path)
-  const dsensor = totalLen > 0 ? totalLen * 0.12 : (ROAD_R * Math.PI + 2*30) * 0.12;
+  // Formula 9 — approach distance: entry sensor → blind-spot apex along the path.
+  // The apex is the path mid-point (t = 0.5) by symmetry of the U; the entry
+  // sensor sits at SENSORS[0].t. d = (t_apex − t_sensor) × total path length.
+  const tSensor = (SENSORS && SENSORS.length) ? SENSORS[0].t : 0.04;
+  const dsensor = totalLen > 0 ? (0.5 - tSensor) * totalLen
+                               : (ARM_L + Math.PI*ROAD_R/2);
 
-  // Formula 10 — TTC
-  const ttc1 = dsensor / v1;
+  // Formula 10 — time for the car to reach the apex after tripping the sensor
+  const ttc = dsensor / v;
 
-  // Formula 11 — time to stop
-  const tts1 = tr + v1/(mu*g);
+  // Formula 11 — total time to stop: t_r + v/(μg)
+  const tstop = tr + v/(mu*g);
 
-  // Formula 12 — warning margin
-  const wmargin = ttc1 - tts1;
+  // Formula 12 — warning margin: spare time the sensor buys the driver
+  const wmargin = ttc - tstop;
 
-  // Formula 13 — design acceptability
+  // Formula 13 — design acceptability: sensor warns in time to halt before apex
   const designOk = wmargin >= 0;
 
   // ── Update right panel ──
-  const fmt = v => v.toFixed(1)+' m';
-  const fmts = v => v.toFixed(2)+' s';
+  const fmt  = x => x.toFixed(1)+' m';
+  const fmts = x => x.toFixed(2)+' s';
 
-  setMC('r-dreact', fmt(dreact1),  'bar-dreact', dreact1,  120, '#22aaff');
-  setMC('r-dbrake', fmt(dbrake1),  'bar-dbrake', dbrake1,  120, '#ffb400');
-  setMC('r-dssd',   fmt(ssd1),     'bar-dssd',   ssd1,     200, '#c4e636');
-  setMC('r-dsight', fmt(dsight),   'bar-dsight', dsight,   200, '#00d4ff');
+  setMC('r-dreact', fmt(dreact), 'bar-dreact', dreact, 120, '#22aaff');
+  setMC('r-dbrake', fmt(dbrake), 'bar-dbrake', dbrake, 160, '#ffb400');
+  setMC('r-dssd',   fmt(ssd),    'bar-dssd',   ssd,    200, '#c4e636');
+  setMC('r-dsight', fmt(dsight), 'bar-dsight', dsight, 200, '#00d4ff');
 
   const mEl = document.getElementById('r-margin');
   mEl.textContent = (margin>=0?'+':'')+margin.toFixed(1)+' m';
-  mEl.className = 'mc-val ' + (margin>=30?'safe':margin>=0?'':'warn');
+  mEl.className = 'mc-val ' + (riskLevel==='low'?'safe':riskLevel==='medium'?'':'warn');
   const mbar = document.getElementById('bar-margin');
   mbar.style.width = Math.min(100,Math.max(0,(margin+100)/200*100))+'%';
-  mbar.style.background = margin>=30?'#00e676':margin>=0?'#ffb400':'#ff4444';
+  mbar.style.background = riskLevel==='low'?'#00e676':riskLevel==='medium'?'#ffb400':'#ff4444';
 
   document.getElementById('r-dsensor').textContent = fmt(dsensor);
-  document.getElementById('r-ttc').textContent = fmts(ttc1);
-  document.getElementById('r-tts').textContent = fmts(tts1);
+  document.getElementById('r-ttc').textContent = fmts(ttc);
+  document.getElementById('r-tts').textContent = fmts(tstop);
   const wmEl = document.getElementById('r-wmargin');
   wmEl.textContent = (wmargin>=0?'+':'')+wmargin.toFixed(2)+' s';
-  wmEl.className = 'mc-val ' + (wmargin>=0 ? 'safe' : 'warn');
+  wmEl.className = 'mc-val ' + (designOk ? 'safe' : 'warn');
+
+  // ── Formulas 14–16: curve cornering speed limits ──
+  const currentKmh = v * 3.6;
+  // 14 — skid-limit (max cornering) speed: lateral grip balances centripetal demand
+  const vCurveMs = Math.sqrt(g * ROAD_R * (SUPERELEV + mu));
+  const vCurve = vCurveMs * 3.6;
+  // 15 — sight-limited speed: invert SSD(v) = d_sight (quadratic in v)
+  const vSightMs = Math.max(0, mu*g * (-tr + Math.sqrt(tr*tr + 2*dsight/(mu*g))));
+  const vSight = vSightMs * 3.6;
+  // 16 — overall max safe speed = the more restrictive limit
+  const vSafe = Math.min(vCurve, vSight);
+  const overCorner = currentKmh > vCurve + 0.5;
+
+  const vcEl = document.getElementById('r-vcurve');
+  vcEl.textContent = vCurve.toFixed(0)+' km/h';
+  vcEl.className = 'mc-val ' + (overCorner ? 'warn' : '');
+  document.getElementById('r-vsight').textContent = vSight.toFixed(0)+' km/h';
+  const vsEl = document.getElementById('r-vsafe');
+  vsEl.textContent = vSafe.toFixed(0)+' km/h';
+  vsEl.className = 'mc-val ' + (currentKmh <= vSafe + 0.5 ? 'safe' : 'warn');
+
+  document.getElementById('ft11').textContent = vCurve.toFixed(0)+' km/h';
+  document.getElementById('ft12').textContent = vSight.toFixed(0)+' km/h';
+  document.getElementById('ft13').textContent = vSafe.toFixed(0)+' km/h';
+
+  const cEl = document.getElementById('corner-strip');
+  cEl.textContent = overCorner ? 'OVER' : 'OK';
+  cEl.style.color = overCorner ? '#ff4444' : '#00e676';
 
   // formula table
-  document.getElementById('ft1').textContent = v1.toFixed(2)+' m/s';
+  document.getElementById('ft1').textContent = v.toFixed(2)+' m/s';
   document.getElementById('ft2').textContent = mu.toFixed(2);
-  document.getElementById('ft3').textContent = fmt(dreact1);
-  document.getElementById('ft4').textContent = fmt(dbrake1);
-  document.getElementById('ft5').textContent = fmt(ssd1);
+  document.getElementById('ft3').textContent = fmt(dreact);
+  document.getElementById('ft4').textContent = fmt(dbrake);
+  document.getElementById('ft5').textContent = fmt(ssd);
   document.getElementById('ft6').textContent = fmt(dsight);
-  document.getElementById('ft7').textContent = (margin>=0?'+':'')+margin.toFixed(1)+' m';
-  document.getElementById('ft8').textContent = fmts(ttc1);
-  document.getElementById('ft9').textContent = fmts(tts1);
+  document.getElementById('ft7').textContent = 'SR ' + sr.toFixed(2);
+  document.getElementById('ft8').textContent = fmts(ttc);
+  document.getElementById('ft9').textContent = fmts(tstop);
   document.getElementById('ft10').textContent = riskLevel.toUpperCase();
 
   // speed strip
-  document.getElementById('ttc-strip').textContent = fmts(ttc1);
-  document.getElementById('ttc-strip').style.color = ttc1<tts1?'#ff4444':'#00e676';
+  document.getElementById('ttc-strip').textContent = fmts(ttc);
+  document.getElementById('ttc-strip').style.color = designOk?'#00e676':'#ff4444';
   document.getElementById('margin-strip').textContent = (margin>=0?'+':'')+margin.toFixed(0)+' m';
-  document.getElementById('margin-strip').style.color = margin>=30?'#00e676':margin>=0?'#ffb400':'#ff4444';
+  document.getElementById('margin-strip').style.color = riskLevel==='low'?'#00e676':riskLevel==='medium'?'#ffb400':'#ff4444';
 
   // risk badge
   const badge = document.getElementById('risk-badge');
-  badge.className = 'low';
-  badge.textContent = 'LOW RISK';
-  if (riskLevel==='medium') { badge.className='medium'; badge.textContent='MEDIUM RISK'; }
-  if (riskLevel==='high')   { badge.className='high';   badge.textContent='HIGH RISK'; }
+  if (riskLevel==='low')        { badge.className='low';    badge.textContent='LOW RISK'; }
+  else if (riskLevel==='medium'){ badge.className='medium'; badge.textContent='MEDIUM RISK'; }
+  else                          { badge.className='high';   badge.textContent='HIGH RISK'; }
 
   // banner
-  updateBanner(riskLevel, designOk, wmargin);
+  updateBanner(riskLevel, designOk, wmargin, sr);
 }
 
 function setMC(valId, valTxt, barId, val, max, color) {
@@ -703,18 +783,18 @@ function setMC(valId, valTxt, barId, val, max, color) {
   bar.style.background = color;
 }
 
-function updateBanner(riskLevel, designOk, wmargin) {
+function updateBanner(riskLevel, designOk, wmargin, sr) {
   const b = document.getElementById('warn-banner');
   if (!collisionState) {
-    if (riskLevel==='high' || !designOk) {
+    if (riskLevel==='high') {
       b.className='high-s';
-      b.textContent='🔴 HIGH RISK — Stopping distance exceeds sight distance!';
+      b.textContent='🔴 HIGH RISK — required stopping distance exceeds available sight (SR '+sr.toFixed(2)+')';
     } else if (riskLevel==='medium') {
       b.className='warn-s';
-      b.textContent='🟡 MEDIUM RISK — Limited safety margin ('+wmargin.toFixed(1)+'s warning)';
+      b.textContent='🟡 MEDIUM RISK — marginal buffer (SR '+sr.toFixed(2)+(designOk?'':' · sensor warns late')+')';
     } else {
       b.className='clear-s';
-      b.textContent='✓ LOW RISK — Safe sight distance & warning margin';
+      b.textContent='✓ LOW RISK — ample sight distance (SR '+sr.toFixed(2)+')';
     }
   }
 }
@@ -789,7 +869,7 @@ for(let i=0;i<4;i++){
   scene.add(pl);nightLights.push(pl);
 }
 
-let ROAD_R=12,ROAD_W=7;
+let ROAD_R=18,ROAD_W=8;
 const ARM_L=30;
 let roadGroup=null,pathPts=[],pathLens=[],totalLen=0,SENSORS=[];
 const poleMeshes=[],poleLights=[];
@@ -919,9 +999,12 @@ function buildKerb(sideOff,width,color){
 function buildEntryPolePair(sensor){
   const pt=getPt(sensor.t),tan=getTan(sensor.t);
   const nx=-tan.tz,nz=tan.tx;
-  const isC=sensor.id==='A'||sensor.id==='C';
-  const detectOff=isC?+(ROAD_W/2+0.7):-(ROAD_W/2+0.7);
-  const warnOff  =isC?-(ROAD_W/2+0.7):+(ROAD_W/2+0.7);
+  // Blue (detect) sits on the INNER side of the curve, red (warn) on the OUTER side.
+  // The bend is centred on the origin, so the "inner" side is the one whose normal
+  // points back toward (0,0). innerSign = offset sign that moves a pole inward.
+  const innerSign = (nx*(-pt.x) + nz*(-pt.z)) >= 0 ? +1 : -1;
+  const detectOff = innerSign * (ROAD_W/2 + 0.7);   // blue → inner circle
+  const warnOff   = -innerSign * (ROAD_W/2 + 0.7);  // red  → outer circle
   [-1.3,+1.3].forEach(lon=>{
     _buildSinglePole(pt.x+nx*detectOff+tan.tx*lon,pt.z+nz*detectOff+tan.tz*lon,sensor.id,'detect');
     _buildSinglePole(pt.x+nx*warnOff  +tan.tx*lon,pt.z+nz*warnOff  +tan.tz*lon,sensor.id,'warn');
